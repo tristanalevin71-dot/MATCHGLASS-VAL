@@ -20,6 +20,8 @@ npm run tauri build
 
 The built NSIS and MSI packages appear under `src-tauri/target/release/bundle/`.
 
+To build without a local Rust toolchain, run the **Build Windows installer** workflow in GitHub Actions. Its `MATCHGLASS-Windows-installer` artifact contains the Windows setup `.exe`. The installer is unsigned, and the app still uses demo data.
+
 For a browser preview of the frontend, use `npm run dev` and open `http://127.0.0.1:1420`.
 
 ## Current features
