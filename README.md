@@ -1,5 +1,7 @@
 # MATCHGLASS
 
+[Terms of Service](TERMS.md) · [Privacy Policy](PRIVACY.md) · [Player opt-in plan](OPT_IN.md)
+
 A standalone Windows VALORANT performance tracker prototype. The app currently runs entirely on clearly labeled sample data. It has no overlay, reads no game memory or files, and sends no Riot API requests.
 
 ## Run
