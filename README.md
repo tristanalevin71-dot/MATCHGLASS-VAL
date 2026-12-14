@@ -47,4 +47,3 @@ The installed app makes no external network requests in demo mode or during loca
 ## Limitations
 
 KAST, weapon and side splits, startup/tray integration, resource monitoring, secure automatic updates, and live API integration are not shipped. CPU and RAM targets need benchmarking on a packaged Windows build. The demo's round values are illustrative and labeled in reports.
-

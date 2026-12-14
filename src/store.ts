@@ -1,0 +1,8 @@
+import {create} from 'zustand';
+import type {Match} from './data';
+type Page='Dashboard'|'Match Companion'|'Match History'|'Player Search'|'Analytics'|'Agent Statistics'|'Map Statistics'|'Leaderboards'|'Favorites'|'Settings';
+type State={page:Page;compact:boolean;collapsed:boolean;accent:string;reduceMotion:boolean;lowImpact:boolean;refreshMinutes:number;favorites:string[];recent:string[];importedMatches:Match[];setPage:(page:Page)=>void;toggleFavorite:(id:string)=>void;addRecent:(id:string)=>void;set:(patch:Partial<State>)=>void};
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('matchglass-settings')||localStorage.getItem('riftline-settings')||'{}')}catch{return {}}})();
+export const useStore=create<State>((set,get)=>({page:'Dashboard',compact:saved.compact||false,collapsed:saved.collapsed||false,accent:saved.accent||'#ff5a62',reduceMotion:saved.reduceMotion||false,lowImpact:saved.lowImpact||false,refreshMinutes:saved.refreshMinutes||15,favorites:saved.favorites||[],recent:saved.recent||[],importedMatches:[],setPage:page=>set({page}),toggleFavorite:id=>set({favorites:get().favorites.includes(id)?get().favorites.filter(x=>x!==id):[...get().favorites,id]}),addRecent:id=>set({recent:[id,...get().recent.filter(x=>x!==id)].slice(0,6)}),set:patch=>set(patch)}));
+useStore.subscribe(state=>localStorage.setItem('matchglass-settings',JSON.stringify({compact:state.compact,collapsed:state.collapsed,accent:state.accent,reduceMotion:state.reduceMotion,lowImpact:state.lowImpact,refreshMinutes:state.refreshMinutes,favorites:state.favorites,recent:state.recent})));
+export type {Page};
